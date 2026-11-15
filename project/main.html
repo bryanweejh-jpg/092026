@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fishing rods and bait | Cast &amp; Reel</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body data-page="home">
+
+<!-- Shared navigation is rendered by shop.js. -->
+<div id="site-header"></div>
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Rods and baits for every cast.</h1>
+      <p>High quality rods and baits carefully picked for better fishing experience.</p>
+    </div>
+    <div class="hero-art"><img src="images/rod.svg" alt=""><img src="images/boat.svg" alt=""></div>
+  </div>
+</section>
+
+<main>
+  <section class="sec" aria-labelledby="rods-h">
+    <div class="sec-head"><h2 id="rods-h">Fishing rods</h2></div>
+    <div class="grid" data-grid="rod" data-preview-count="4"></div>
+    <a class="btn btn-line show-more" href="rods.html">Show more</a>
+  </section>
+
+  <section class="sec" aria-labelledby="bait-h">
+    <div class="sec-head"><h2 id="bait-h">Fishing baits</h2></div>
+    <div class="grid" data-grid="bait" data-preview-count="4"></div>
+    <a class="btn btn-line show-more" href="baits.html">Show more</a>
+  </section>
+
+</main>
+<!-- Shared footer is rendered by shop.js. -->
+<div id="site-footer"></div>
+<!-- Load product data before the shop script. -->
+<script src="products.js"></script>
+<!-- Handles the shared navigation, product cards and cart actions. -->
+<script src="shop.js"></script>
+</body>
+</html>

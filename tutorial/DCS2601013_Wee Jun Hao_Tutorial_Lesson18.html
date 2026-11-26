@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Results Calculator</title>
+<meta name=viewport content=width=device-width, initial-scale=1.0>
+
+<style>
+tr{
+align:left;
+}
+
+table{
+padding:10px;
+}
+
+td{
+border-style:double;
+padding-right:20px;
+}
+</style>
+</head>
+<body>
+<h1 align=left>Results Calculator</h1>
+<p align=left>Enter your marks for each type</p>
+<form name=form>
+<table>
+<tr>
+<td>Type</td>
+<td>Weight</td>
+<td>Marks</td>
+</tr>
+
+<tr>
+<td>Assessment 1</td>
+<td>50%</td>
+<td><input type=number id=assessment1></td>
+</tr>
+
+<tr>
+<td>Assessment 2</td>
+<td>50%</td>
+<td><input type=number id=assessment2></td>
+</tr>
+
+<tr>
+<td colspan=2>Total Marks</td>
+<td id=marks></td>
+</tr>
+
+<tr>
+<td colspan=2>Pass Fail</td>
+<td id=status></td>
+</tr>
+</table>
+</form>
+
+<br>
+<button type=button onclick="Calculate();Status();">Calculate</button>
+<script>
+function Calculate(){
+var i = document.getElementById("assessment1").value;
+var j = document.getElementById("assessment2").value;
+
+if(i !="" && j !=""){
+totalMarks = Number(i)+Number(j);
+document.getElementById("marks").innerHTML = totalMarks;
+}
+};
+
+function Status(){
+if(totalMarks<50){
+document.getElementById("status").innerHTML = "Fail";
+document.getElementById("status").style.color= "red";
+} else{
+document.getElementById("status").innerHTML = "Pass";
+document.getElementById("status").style.color= "green";
+
+}
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+

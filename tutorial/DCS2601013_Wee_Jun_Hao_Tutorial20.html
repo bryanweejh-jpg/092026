@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Question 4</title>
+  <link rel=icon type=image/png href=picture.png>
+</head>
+<body onload="check()">
+<form id="form" onsubmit="message()">
+<table>
+<tr><td>Username: </td>
+<td><input type=text id="user" disabled></td>
+</tr>
+
+<tr>
+<td>Transaction amount: </td>
+<td><input type=number id="activities" onblur="check()"></td>
+</tr>
+
+<tr><td>To: </td>
+<td><input type=text id=name onblur="check()"></td></tr>
+<tr><td colspan=2><input type=submit value=Submit></td>
+</tr>
+</table></form>
+
+<script>
+function check(){
+var t_activities = document.getElementById("activities").value;
+var name = document.getElementById("name").value;
+
+if(name !=""&& t_activities!=""){
+alert("These are your recent transactional activities: "+"\n RM: "+t_activities+" \nto: "+name);
+document.getElementById("user").disabled=false;
+}
+}
+
+function message(){
+alert("Transaction Successful"+" \nA SMS message about the transaction information will be sent.");
+}
+
+</script>
+</body>
+</html>

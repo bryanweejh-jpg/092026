@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tutorial21</title>
+<link rel=icon href=picture.png type=image/png>
+<meta name=viewport content=width=device-width,initial-scale=1.0>
+<style>
+td{
+padding:20px;
+}
+</style>
+
+</head>
+<body>
+<table><tr><caption>Information</caption>
+<td>Library:</td>
+<td>Our library contains around 10,000 books of different categories. The library has also been opened since the 1980s</td>
+</tr>
+
+<tr>
+<td>Facilities: </td>
+<td>Our facilities include:
+<ul><li>Computers to search for books</li>
+<li>A charging area for charging laptops or phones</li>
+<li>An area that people can have snacks while reading</li></ul>
+</td></tr>
+
+<tr><td>Services: </td>
+<td>Our services include: 
+<ul><li>Free membership</li>
+<li>Book borrowing for up to two months</li>
+<li>Assisting on finding books</li></ul></td></tr>
+
+</table>
+
+<table><tr>
+<td>Search for books: </td>
+<td><input type=text id=searches onchange="search()"></td></tr></table>
+
+<form id=form onsubmit = "return check()">
+<table><caption>Register Now</caption>
+<tr><td>Email Address: </td>
+<td><input type=text id=email></td></tr>
+
+<tr><td>Contact Number: </td>
+<td><input type=text id=contact></td></tr></table>
+
+<input type=submit value=Submit></form>
+
+<script>
+
+var books = ["Harry Potter", "The Hobbit", "1984"];
+var authors = ["J.K. Rowling", "J.R.R. Tolkien", "George Orwell"];
+
+function check(){
+var email = document.getElementById("email").value.trim();
+var contact = document.getElementById("contact").value.trim();
+
+if(email==""){
+alert("Please input an email");
+return false;
+}
+if(contact==""){
+alert("Please input a contact");
+return false;
+}
+if(email !="" && contact !=""){
+alert("Account created");
+return true;
+}
+}
+
+function search(){
+var searches = document.getElementById("searches").value.trim();
+
+for(i=0;i<books.length;i++){
+	if(searches == books[i] || searches == authors[i]){
+		return document.write(books[i]+" by "+authors[i]);
+	} 
+}
+return alert("Book not found");
+
+}
+</script>
+</body>
+</html>

@@ -56,13 +56,19 @@ function check(){
 var email = document.getElementById("email").value.trim();
 var contact = document.getElementById("contact").value.trim();
 
-if(email==""){
-alert("Please input an email");
+if(email=="" || !email.includes('@') || !email.includes('.')){
+alert("Please input a valid email");
 return false;
 }
+
 if(contact==""){
 alert("Please input a contact");
-return false;
+	return false;}
+
+for(j=0;j<contact.length;j++){
+	if(contact[j]<'0' || contact[j]>'9'){
+	alert("Contact can only contain digits");
+	return false;}
 }
 if(email !="" && contact !=""){
 alert("Account created");
